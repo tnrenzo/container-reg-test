@@ -1,5 +1,6 @@
 .git
 .env
+.github
 *.db
 *.zip
 venv
