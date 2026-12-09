@@ -1,0 +1,36 @@
+services:
+  testapp-latest:
+    image: ghcr.io/tnrenzo/container-reg-test:latest
+    container_name: testapp-latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8001:9090"
+    volumes:
+      - "testapp-latest-data:/data:Z"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  testapp-tag:
+    image: ghcr.io/tnrenzo/container-reg-test:0.1.0
+    container_name: testapp-tag
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8002:9090"
+    volumes:
+      - "testapp-tag-data:/data:Z"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  testapp-latest-data:
+  testapp-tag-data:
