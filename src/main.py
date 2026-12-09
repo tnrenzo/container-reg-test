@@ -5,6 +5,7 @@ app = FastAPI()
 count = 0
 
 PAGE = """
+<h1>Hello</h1>
 <h1 id="count">0</h1>
 <button onclick="fetch('/click', {method: 'POST'})
   .then(r => r.json())
